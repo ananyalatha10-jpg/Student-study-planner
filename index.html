@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Study Planner</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #eee6ff;
+    text-align: center;
+    padding: 30px;
+}
+
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 400px;
+    margin: auto;
+}
+
+h1 {
+    color: purple;
+}
+
+input, select {
+    padding: 10px;
+    margin: 10px;
+    width: 80%;
+}
+
+button {
+    background: purple;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+}
+
+li {
+    padding: 10px;
+    text-align: left;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Student Study Planner</h1>
+<p>Plan Your Daily Study Schedule</p>
+
+<input type="text" id="subject"
+placeholder="Enter Subject">
+
+<select id="time">
+<option value="">Select Study Time</option>
+<option>Morning</option>
+<option>Afternoon</option>
+<option>Evening</option>
+</select>
+
+<br>
+
+<button onclick="addTask()">Add Schedule</button>
+
+<h3>My Study Schedule</h3>
+
+<ul id="list"></ul>
+
+</div>
+
+<script>
+function addTask() {
+
+let subject = document.getElementById("subject").value;
+let time = document.getElementById("time").value;
+
+if(subject === "" || time === "") {
+    alert("Please enter all details");
+    return;
+}
+
+let li = document.createElement("li");
+
+li.innerHTML = subject + " - " + time +
+' <button onclick="this.parentElement.remove()">Delete</button>';
+
+document.getElementById("list").appendChild(li);
+
+document.getElementById("subject").value = "";
+document.getElementById("time").value = "";
+}
+</script>
+
+</body>
+</html>
